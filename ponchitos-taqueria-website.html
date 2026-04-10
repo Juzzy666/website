@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponchito's Taqueria | Fresh Latin American Cuisine | Syracuse, NY</title>
+    <meta name="description" content="Ponchito's Taqueria — Syracuse's favorite spot for fresh burritos, tacos, quesadillas & more. Made fresh in front of you, never frozen. Two locations. Open late on weekends. Order now!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #1a1a1a;
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        /* ===== TOKENS ===== */
+        :root {
+            --red: #C41E3A;
+            --red-dark: #a01830;
+            --red-light: #FFF0F2;
+            --gold: #D4A420;
+            --gold-light: #FFF8E7;
+            --green: #2D6A4F;
+            --green-light: #E8F5EE;
+            --cream: #FDF6EC;
+            --dark: #1a1a1a;
+            --dark-warm: #2c2218;
+            --gray-50: #fafaf9;
+            --gray-100: #f5f5f4;
+            --gray-200: #e7e5e4;
+            --gray-400: #a8a29e;
+            --gray-600: #78716c;
+            --gray-800: #44403c;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --max-w: 1200px;
+        }
+
+        /* ===== UTILITY ===== */
+        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+        .section { padding: 100px 0; }
+        .section-label {
+            font-size: 13px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px); font-weight: 800;
+            line-height: 1.15; color: var(--dark); margin-bottom: 16px;
+        }
+        .section-subtitle {
+            font-size: 17px; color: var(--gray-600); max-width: 560px; line-height: 1.7;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-weight: 700; font-size: 15px; padding: 14px 28px;
+            border-radius: 10px; transition: all 0.25s ease;
+        }
+        .btn-red { background: var(--red); color: #fff; }
+        .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-gold { background: var(--gold); color: #fff; }
+        .btn-gold:hover { background: #b88d1a; transform: translateY(-2px); }
+        .btn-outline-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+        .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+        .btn-dark { background: var(--dark-warm); color: #fff; }
+        .btn-dark:hover { background: #1a1a1a; transform: translateY(-2px); }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: var(--dark-warm); color: rgba(255,255,255,0.85);
+            font-size: 13px; padding: 10px 0;
+        }
+        .topbar .container {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 8px;
+        }
+        .topbar a { color: rgba(255,255,255,0.95); transition: color 0.2s; }
+        .topbar a:hover { color: var(--gold); }
+        .topbar-locations { display: flex; gap: 20px; align-items: center; }
+        .topbar-divider { width: 1px; height: 14px; background: rgba(255,255,255,0.2); }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--white); position: sticky; top: 0;
+            z-index: 1000; box-shadow: var(--shadow-sm);
+        }
+        .header-inner {
+            display: flex; justify-content: space-between; align-items: center; padding: 14px 0;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px; font-weight: 900; color: var(--dark);
+        }
+        .logo span { color: var(--red); }
+        .logo small { font-family: 'Inter'; font-size: 11px; font-weight: 500; color: var(--gray-600); display: block; letter-spacing: 1px; text-transform: uppercase; margin-top: -2px; }
+        nav { display: flex; align-items: center; gap: 28px; }
+        nav a { font-size: 14px; font-weight: 600; color: var(--gray-800); transition: color 0.2s; }
+        nav a:hover { color: var(--red); }
+        .header-cta-group { display: flex; gap: 10px; align-items: center; }
+        .header-order {
+            background: var(--red); color: white; padding: 10px 20px;
+            border-radius: 8px; font-weight: 700; font-size: 14px; transition: all 0.2s;
+        }
+        .header-order:hover { background: var(--red-dark); }
+        .header-phone {
+            font-weight: 700; font-size: 14px; color: var(--dark);
+        }
+        .mobile-toggle { display: none; background: none; font-size: 28px; color: var(--dark); }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-warm) 0%, #3d1f0a 40%, #5c2810 100%);
+            position: relative; overflow: hidden; padding: 100px 0 80px;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero::after {
+            content: ''; position: absolute; top: -30%; right: -15%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(196,30,58,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container { position: relative; z-index: 1; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(212,164,32,0.2); color: var(--gold);
+            font-size: 13px; font-weight: 700; padding: 8px 18px;
+            border-radius: 100px; margin-bottom: 24px; letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5.5vw, 62px); font-weight: 900;
+            line-height: 1.05; color: #fff; margin-bottom: 20px;
+        }
+        .hero h1 em { font-style: normal; color: var(--gold); }
+        .hero-desc {
+            font-size: 18px; color: rgba(255,255,255,0.7);
+            line-height: 1.7; margin-bottom: 36px; max-width: 480px;
+        }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+        .hero-features {
+            display: flex; gap: 32px; padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-feature {
+            display: flex; align-items: center; gap: 10px;
+        }
+        .hero-feature-dot {
+            width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+        }
+        .hero-feature span { font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 500; }
+        .hero-right { display: flex; flex-direction: column; gap: 16px; }
+        .hero-card {
+            background: rgba(255,255,255,0.07); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-lg); padding: 28px;
+        }
+        .hero-card-emoji { font-size: 32px; margin-bottom: 12px; }
+        .hero-card h3 { color: #fff; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .hero-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+        /* ===== LATE NIGHT BANNER ===== */
+        .late-banner {
+            background: linear-gradient(90deg, var(--dark-warm), #3d1f0a);
+            padding: 20px 0; text-align: center; overflow: hidden;
+            position: relative;
+        }
+        .late-banner-inner {
+            display: flex; align-items: center; justify-content: center;
+            gap: 16px; flex-wrap: wrap;
+        }
+        .late-banner .pulse {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #22c55e; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+        }
+        .late-banner span {
+            font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.5px;
+        }
+        .late-banner .gold { color: var(--gold); }
+
+        /* ===== HIGHLIGHTS ===== */
+        .highlights { background: var(--cream); padding: 48px 0; }
+        .highlight-item .highlight-photo {
+            width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+            margin: 0 auto 12px; border: 3px solid var(--gold-light);
+        }
+        .highlights-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+        }
+        .highlight-item { text-align: center; padding: 24px 16px; }
+        .highlight-icon { font-size: 36px; margin-bottom: 12px; }
+        .highlight-item h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+        .highlight-item p { font-size: 13px; color: var(--gray-600); }
+
+        /* ===== MENU ===== */
+        .menu { background: var(--white); }
+        .menu-hero-img {
+            width: 100%; max-width: 700px; margin: 0 auto 40px;
+            border-radius: var(--radius-lg); overflow: hidden;
+        }
+        .menu-hero-img img { width: 100%; display: block; }
+        .menu-header { text-align: center; margin-bottom: 48px; }
+        .menu-header .section-subtitle { margin: 0 auto; }
+        .menu-tabs {
+            display: flex; justify-content: center; gap: 8px;
+            margin-bottom: 40px; flex-wrap: wrap;
+        }
+        .menu-tab {
+            padding: 10px 20px; border-radius: 100px;
+            font-size: 14px; font-weight: 600; background: var(--gray-100);
+            color: var(--gray-600); border: none; transition: all 0.2s;
+        }
+        .menu-tab:hover { background: var(--gray-200); color: var(--dark); }
+        .menu-tab.active { background: var(--red); color: #fff; }
+        .menu-panels { max-width: 900px; margin: 0 auto; }
+        .menu-panel { display: none; }
+        .menu-panel.active { display: block; }
+        .menu-category-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 24px; padding-bottom: 12px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        .menu-category-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px; font-weight: 800; color: var(--dark);
+        }
+        .menu-category-desc {
+            font-size: 15px; color: var(--gray-600); margin-bottom: 24px; line-height: 1.6;
+        }
+        .menu-items { display: grid; gap: 8px; margin-bottom: 48px; }
+        .menu-item {
+            display: flex; justify-content: space-between; align-items: baseline;
+            padding: 14px 0; border-bottom: 1px solid var(--gray-100);
+        }
+        .menu-item-left { flex: 1; }
+        .menu-item-name {
+            font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 2px;
+        }
+        .menu-item-desc { font-size: 13px; color: var(--gray-600); }
+        .menu-item-price {
+            font-size: 16px; font-weight: 700; color: var(--red);
+            white-space: nowrap; margin-left: 16px;
+        }
+        .menu-protein-note {
+            background: var(--gold-light); border-radius: var(--radius);
+            padding: 16px 20px; margin-bottom: 32px;
+            font-size: 14px; color: var(--dark-warm); line-height: 1.6;
+        }
+        .menu-protein-note strong { color: var(--dark); }
+        .menu-cta-box {
+            text-align: center; padding: 40px;
+            background: var(--gray-50); border-radius: var(--radius-lg);
+            margin-top: 20px;
+        }
+        .menu-cta-box p {
+            font-size: 16px; color: var(--gray-600); margin-bottom: 16px;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews { background: var(--cream); }
+        .reviews-header { text-align: center; margin-bottom: 60px; }
+        .reviews-header .section-subtitle { margin: 0 auto; }
+        .reviews-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;
+        }
+        .review-card {
+            background: var(--white); border-radius: var(--radius);
+            padding: 32px; border: 1px solid var(--gray-200); transition: all 0.3s;
+        }
+        .review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+        .review-stars { color: var(--gold); font-size: 18px; margin-bottom: 14px; letter-spacing: 2px; }
+        .review-text { font-size: 15px; color: var(--gray-800); line-height: 1.7; margin-bottom: 20px; }
+        .review-author { display: flex; align-items: center; gap: 12px; }
+        .review-avatar {
+            width: 40px; height: 40px; background: var(--red-light); color: var(--red);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px;
+        }
+        .review-name { font-weight: 600; font-size: 14px; color: var(--dark); }
+        .review-source { font-size: 12px; color: var(--gray-600); }
+
+        /* ===== LOCATIONS ===== */
+        .locations { background: var(--white); }
+        .locations-header { text-align: center; margin-bottom: 60px; }
+        .locations-header .section-subtitle { margin: 0 auto; }
+        .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .location-card {
+            background: var(--gray-50); border-radius: var(--radius-lg);
+            overflow: hidden; border: 1px solid var(--gray-200); transition: all 0.3s;
+        }
+        .location-card:hover { box-shadow: var(--shadow-lg); }
+        .location-map { height: 200px; background: var(--gray-200); }
+        .location-map iframe { width: 100%; height: 100%; border: 0; }
+        .location-info { padding: 28px; }
+        .location-badge {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; color: var(--red);
+            background: var(--red-light); padding: 4px 10px; border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        .location-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px; font-weight: 800; color: var(--dark); margin-bottom: 8px;
+        }
+        .location-address { font-size: 15px; color: var(--gray-600); margin-bottom: 16px; }
+        .location-hours { margin-bottom: 16px; }
+        .location-hours h4 { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .hours-row {
+            display: flex; justify-content: space-between;
+            font-size: 13px; padding: 4px 0; color: var(--gray-600);
+        }
+        .hours-row.today { color: var(--red); font-weight: 600; }
+        .hours-row .late { color: var(--gold); font-weight: 700; }
+        .location-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .location-btn {
+            flex: 1; text-align: center; padding: 10px 16px;
+            border-radius: 8px; font-size: 13px; font-weight: 700; transition: all 0.2s;
+        }
+
+        /* ===== ORDER CTA ===== */
+        .order-cta {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            padding: 80px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .order-cta::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .order-cta .container { position: relative; z-index: 1; }
+        .order-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 48px); font-weight: 900;
+            color: #fff; margin-bottom: 12px;
+        }
+        .order-cta p {
+            font-size: 18px; color: rgba(255,255,255,0.8);
+            margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+        .order-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .order-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 15px;
+            background: #fff; color: var(--dark); transition: all 0.2s;
+        }
+        .order-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .order-phone {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; font-weight: 800; color: var(--gold);
+            display: block; margin-top: 24px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-warm); color: rgba(255,255,255,0.7); padding: 60px 0 24px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px; margin-bottom: 40px;
+        }
+        .footer-brand .logo { margin-bottom: 12px; color: #fff; }
+        .footer-brand .logo span { color: var(--red); }
+        .footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+        .footer-col h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+        .footer-col a {
+            display: block; font-size: 13px; color: rgba(255,255,255,0.5);
+            padding: 3px 0; transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom {
+            padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px; color: rgba(255,255,255,0.35); flex-wrap: wrap; gap: 12px;
+        }
+
+        /* ===== MOBILE NAV ===== */
+        .mobile-nav {
+            display: none; position: fixed; inset: 0; background: #fff;
+            z-index: 9999; padding: 80px 24px 24px; flex-direction: column; gap: 4px;
+        }
+        .mobile-nav.active { display: flex; }
+        .mobile-nav a {
+            font-size: 20px; font-weight: 600; padding: 14px 0;
+            border-bottom: 1px solid var(--gray-200); color: var(--dark);
+        }
+        .mobile-nav-close { position: absolute; top: 20px; right: 24px; background: none; font-size: 32px; color: var(--dark); }
+        .mobile-nav .btn-red { margin-top: 16px; text-align: center; justify-content: center; }
+
+        /* ===== LOGO ===== */
+        .logo-wrap { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 52px; width: auto; }
+        .logo-img-footer { height: 40px; width: auto; filter: brightness(1.3); }
+
+        /* ===== FOOD GALLERY ===== */
+        .food-gallery { background: var(--white); padding: 80px 0; }
+        .gallery-header { text-align: center; margin-bottom: 48px; }
+        .gallery-header .section-subtitle { margin: 0 auto; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 240px 240px; gap: 12px;
+        }
+        .gallery-item {
+            border-radius: var(--radius); overflow: hidden;
+            position: relative; cursor: pointer;
+        }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover .gallery-img { transform: scale(1.05); }
+        .gallery-placeholder {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 8px;
+            font-size: 14px; font-weight: 600; color: var(--gray-600);
+            transition: all 0.3s;
+        }
+        .gallery-placeholder .food-emoji { font-size: 48px; }
+        .gallery-item:nth-child(1) .food-emoji { font-size: 72px; }
+        .gallery-placeholder .label { font-size: 13px; color: var(--gray-400); }
+        .gp-burrito { background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%); }
+        .gp-taco { background: linear-gradient(135deg, #FED7AA 0%, #FB923C 100%); }
+        .gp-nachos { background: linear-gradient(135deg, #FEF3C7 0%, #FBBF24 100%); }
+        .gp-wings { background: linear-gradient(135deg, #FECACA 0%, #F87171 100%); }
+        .gp-quesadilla { background: linear-gradient(135deg, #FEF9C3 0%, #EAB308 100%); }
+        .gp-interior { background: linear-gradient(135deg, #E0E7FF 0%, #818CF8 100%); }
+
+        /* ===== PHOTO HERO OVERLAY ===== */
+        .hero-photo-strip {
+            display: flex; gap: 12px; margin-top: 32px;
+        }
+        .hero-photo-thumb {
+            width: 80px; height: 80px; border-radius: 12px; overflow: hidden;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+        .hero-photo-thumb .gallery-placeholder {
+            font-size: 10px;
+        }
+        .hero-photo-thumb .food-emoji { font-size: 28px; }
+
+        /* ===== MOBILE CTA ===== */
+        .mobile-cta-bar {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+            background: var(--red); padding: 0;
+        }
+        .mobile-cta-bar-inner { display: flex; }
+        .mobile-cta-bar a {
+            flex: 1; color: white; font-weight: 700; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 14px 0; text-align: center;
+        }
+        .mobile-cta-bar a + a { border-left: 1px solid rgba(255,255,255,0.2); }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .hero-photo-strip { display: none; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero { padding: 80px 0 60px; }
+            .locations-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .topbar-locations { display: none; }
+            nav, .header-cta-group { display: none; }
+            .mobile-toggle { display: block; }
+            .mobile-cta-bar { display: block; }
+            footer { padding-bottom: 70px; }
+            .section { padding: 60px 0; }
+            .highlights-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .hero-features { flex-direction: column; gap: 12px; }
+            .menu-tabs { gap: 6px; }
+            .menu-tab { padding: 8px 14px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="container">
+            <div><a href="tel:3152180294">(315) 218-0294</a></div>
+            <div class="topbar-locations">
+                <a href="#locations">New Court Ave</a>
+                <div class="topbar-divider"></div>
+                <a href="#locations">W Fayette St</a>
+                <div class="topbar-divider"></div>
+                <span>2 Syracuse Locations</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo-wrap">
+                <img src="https://le-cdn.hibuwebsites.com/51c7798814834f3e96cdc13d8f759a34/dms3rep/multi/opt/1638743-1920w.png" alt="Ponchito's Taqueria" class="logo-img">
+            </a>
+            <nav>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Photos</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#locations">Locations</a>
+            </nav>
+            <div class="header-cta-group">
+                <a href="tel:3152180294" class="header-phone">(315) 218-0294</a>
+                <a href="#order" class="header-order">Order Now</a>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Menu" style="font-size:24px;line-height:1;">&#9776;</button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" onclick="toggleMobileNav()">&times;</button>
+        <a href="#menu" onclick="toggleMobileNav()">Menu</a>
+        <a href="#gallery" onclick="toggleMobileNav()">Photos</a>
+        <a href="#reviews" onclick="toggleMobileNav()">Reviews</a>
+        <a href="#locations" onclick="toggleMobileNav()">Locations</a>
+        <a href="#order" onclick="toggleMobileNav()" class="btn btn-red">Order Now</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge">&#9733; 4.5 Stars · 160+ Reviews Across Platforms</div>
+                    <h1>Fresh. <em>Never Frozen.</em><br>Made Right In Front of You.</h1>
+                    <p class="hero-desc">Syracuse's go-to taqueria for burritos, tacos, quesadillas, and more. Two locations, open late on weekends, and always made with fresh ingredients.</p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="btn btn-red">View Our Menu →</a>
+                        <a href="#order" class="btn btn-outline-white">Order Delivery</a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <div class="hero-feature-dot"></div>
+                            <span>2 Syracuse Locations</span>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-dot"></div>
+                            <span>Open Until 3 AM Fri & Sat</span>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-dot"></div>
+                            <span>Dine-In · Takeout · Delivery</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-card" style="padding: 0; overflow: hidden;">
+                        <img src="https://le-cdn.hibuwebsites.com/51c7798814834f3e96cdc13d8f759a34/dms3rep/multi/opt/22-1152w.jpg" alt="Fresh Latin American food at Ponchito's Taqueria" style="width: 100%; height: 240px; object-fit: cover;">
+                        <div style="padding: 20px 24px;">
+                            <h3 style="margin-bottom: 6px;">Build Your Own</h3>
+                            <p>Pick your tortilla, your protein, your toppings — and watch us build it fresh right in front of you.</p>
+                        </div>
+                    </div>
+                    <div class="hero-card" style="padding: 0; overflow: hidden; display: flex;">
+                        <img src="https://s3-media0.fl.yelpcdn.com/bphoto/X-LbITwx3aDa5Fk9TGIbOg/o.jpg" alt="Massive burritos" style="width: 120px; height: 100%; object-fit: cover; flex-shrink: 0;">
+                        <div style="padding: 20px;">
+                            <h3>Open Late</h3>
+                            <p>New Court Ave — Fri & Sat til <span style="color: var(--gold); font-weight: 700;">3 AM</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Late Night Banner -->
+    <div class="late-banner">
+        <div class="late-banner-inner">
+            <div class="pulse"></div>
+            <span>New Court Ave open until <span class="gold">3:00 AM</span> Fridays & Saturdays</span>
+        </div>
+    </div>
+
+    <!-- Highlights -->
+    <section class="highlights" id="about">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-item fade-in">
+                    <img class="highlight-photo" src="https://s3-media0.fl.yelpcdn.com/bphoto/sWuOU59fgKlC_HktyEN95w/o.jpg" alt="Fresh burrito">
+                    <h4>Always Fresh</h4>
+                    <p>Fresh ingredients, never frozen — assembled while you watch</p>
+                </div>
+                <div class="highlight-item fade-in">
+                    <img class="highlight-photo" src="https://s3-media0.fl.yelpcdn.com/bphoto/cXoVxZYOlSeNm5WyqFkc_Q/o.jpg" alt="Huge burrito">
+                    <h4>Budget Friendly</h4>
+                    <p>Huge portions at prices that won't break the bank</p>
+                </div>
+                <div class="highlight-item fade-in">
+                    <img class="highlight-photo" src="https://s3-media0.fl.yelpcdn.com/bphoto/D3FfsJb3owmi0GXFAZTXyA/o.jpg" alt="Chicharrones">
+                    <h4>Build Your Way</h4>
+                    <p>Choose your protein and toppings — customized to your taste</p>
+                </div>
+                <div class="highlight-item fade-in">
+                    <img class="highlight-photo" src="https://s3-media0.fl.yelpcdn.com/bphoto/_gR4ZY8PG-Hz62h9rvynQQ/o.jpg" alt="Burrito and Jarritos at Ponchito's">
+                    <h4>Dine In or Deliver</h4>
+                    <p>Eat here, take out, or order delivery from your couch</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Gallery -->
+    <section class="food-gallery" id="gallery">
+        <div class="container">
+            <div class="gallery-header fade-in">
+                <div class="section-label">Our Food</div>
+                <h2 class="section-title">Fresh. Loaded. Legendary.</h2>
+                <p class="section-subtitle">38+ photos on Yelp — here's a taste of what's waiting for you.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img class="gallery-img" src="https://s3-media0.fl.yelpcdn.com/bphoto/_gR4ZY8PG-Hz62h9rvynQQ/o.jpg" alt="Regular burrito with a Jarritos at Ponchito's Taqueria">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img class="gallery-img" src="https://s3-media0.fl.yelpcdn.com/bphoto/sWuOU59fgKlC_HktyEN95w/o.jpg" alt="Carnitas burrito with rice, lettuce, and cheese">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img class="gallery-img" src="https://s3-media0.fl.yelpcdn.com/bphoto/D3FfsJb3owmi0GXFAZTXyA/o.jpg" alt="Chicharrones plate at Ponchito's Taqueria">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img class="gallery-img" src="https://s3-media0.fl.yelpcdn.com/bphoto/cXoVxZYOlSeNm5WyqFkc_Q/o.jpg" alt="Massive burrito at Ponchito's Taqueria">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img class="gallery-img" src="https://s3-media0.fl.yelpcdn.com/bphoto/X-LbITwx3aDa5Fk9TGIbOg/o.jpg" alt="The massive burritos at Ponchito's">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="section menu">
+        <div class="container">
+            <div class="menu-header fade-in">
+                <div class="section-label">Our Menu</div>
+                <h2 class="section-title">Made Fresh, Your Way</h2>
+                <p class="section-subtitle">Pack your taco, burrito, quesadilla, or plato with your choice of protein. Always fresh, never frozen.</p>
+            </div>
+
+            <div class="menu-hero-img fade-in">
+                <img src="https://le-cdn.hibuwebsites.com/51c7798814834f3e96cdc13d8f759a34/dms3rep/multi/opt/rptwa2cuuut-jlvuuoq95guuaai-1920w.png" alt="Ponchito's Taqueria menu items">
+            </div>
+
+            <div class="menu-tabs">
+                <button class="menu-tab active" onclick="showPanel('popular')">Popular</button>
+                <button class="menu-tab" onclick="showPanel('breakfast')">Breakfast</button>
+                <button class="menu-tab" onclick="showPanel('tacos')">Tacos</button>
+                <button class="menu-tab" onclick="showPanel('burritos')">Burritos</button>
+                <button class="menu-tab" onclick="showPanel('quesadillas')">Quesadillas</button>
+                <button class="menu-tab" onclick="showPanel('more')">More</button>
+            </div>
+
+            <div class="menu-panels">
+                <!-- Popular -->
+                <div class="menu-panel active" id="panel-popular">
+                    <div class="menu-protein-note">
+                        <strong>Choose Your Protein:</strong> Ground Beef, Carnitas, Chicken, Steak, Chicharrones, or Veggie. Build any item your way!
+                    </div>
+                    <div class="menu-category-header"><h3>Fan Favorites</h3></div>
+                    <p class="menu-category-desc">The items our customers can't stop talking about — huge portions, fresh ingredients, legendary flavor.</p>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Super Burrito</div>
+                                <div class="menu-item-desc">Oversized burrito packed with your choice of protein, rice, beans, cheese, and loaded toppings</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Dr. Pepper Wings</div>
+                                <div class="menu-item-desc">Our famous wings — a customer favorite you can't find anywhere else</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Smothered Nachos</div>
+                                <div class="menu-item-desc">Loaded nachos with your choice of protein, cheese, salsa, and all the fixings</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Chicken Quesadilla</div>
+                                <div class="menu-item-desc">Huge grilled quesadilla with seasoned chicken and melted cheese</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Steak Birria Tacos</div>
+                                <div class="menu-item-desc">Rich, flavorful birria-style tacos — a customer-recommended standout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakfast -->
+                <div class="menu-panel" id="panel-breakfast">
+                    <div class="menu-category-header"><h3>Breakfast</h3></div>
+                    <p class="menu-category-desc">Start your morning right with fresh-made breakfast items.</p>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Breakfast Burrito</div>
+                                <div class="menu-item-desc">Eggs with your choice of bacon, ham, or chorizo, wrapped in a soft tortilla</div>
+                            </div>
+                            <div class="menu-item-price">$12.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Breakfast Taco</div>
+                                <div class="menu-item-desc">Eggs with your choice of bacon, ham, or chorizo in a soft tortilla</div>
+                            </div>
+                            <div class="menu-item-price">$5.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tacos -->
+                <div class="menu-panel" id="panel-tacos">
+                    <div class="menu-protein-note">
+                        <strong>Choose Your Protein:</strong> Ground Beef, Carnitas, Chicken, Steak, Chicharrones, or Veggie
+                    </div>
+                    <div class="menu-category-header"><h3>Tacos</h3></div>
+                    <p class="menu-category-desc">Soft tortillas loaded with your choice of fresh-made fillings.</p>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Tacos</div>
+                                <div class="menu-item-desc">Your choice of protein with fresh toppings in a soft tortilla</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Birria Tacos</div>
+                                <div class="menu-item-desc">Rich, savory birria-style tacos — a customer favorite</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-category-header" style="margin-top:32px"><h3>Taco Salad</h3></div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Taco Salad</div>
+                                <div class="menu-item-desc">Crisp lettuce, fresh salsa, shredded cheese with your choice of protein</div>
+                            </div>
+                            <div class="menu-item-price">$4.50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burritos -->
+                <div class="menu-panel" id="panel-burritos">
+                    <div class="menu-protein-note">
+                        <strong>Choose Your Protein:</strong> Ground Beef, Carnitas, Chicken, Steak, Chicharrones, or Veggie
+                    </div>
+                    <div class="menu-category-header"><h3>Burritos</h3></div>
+                    <p class="menu-category-desc">Our burritos are legendary for a reason — they're huge.</p>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Burrito</div>
+                                <div class="menu-item-desc">Generously stuffed with your choice of protein, rice, beans, and toppings</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Super Burrito</div>
+                                <div class="menu-item-desc">Even bigger — loaded with extra protein, toppings, and all the fixings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quesadillas -->
+                <div class="menu-panel" id="panel-quesadillas">
+                    <div class="menu-protein-note">
+                        <strong>Choose Your Protein:</strong> Ground Beef, Carnitas, Chicken, Steak, Chicharrones, or Veggie
+                    </div>
+                    <div class="menu-category-header"><h3>Quesadillas</h3></div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Quesadilla</div>
+                                <div class="menu-item-desc">Grilled tortilla with melted cheese and your choice of protein</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More -->
+                <div class="menu-panel" id="panel-more">
+                    <div class="menu-protein-note">
+                        <strong>Choose Your Protein:</strong> Ground Beef, Carnitas, Chicken, Steak, Chicharrones, or Veggie
+                    </div>
+                    <div class="menu-category-header"><h3>Platos</h3></div>
+                    <p class="menu-category-desc">Full plates served with your choice of protein.</p>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Plato</div>
+                                <div class="menu-item-desc">A full plate with your choice of protein and sides</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category-header" style="margin-top:32px"><h3>Gringos</h3></div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Gringos</div>
+                                <div class="menu-item-desc">A Ponchito's original</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category-header" style="margin-top:32px"><h3>Fish & Shrimp</h3></div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Fish & Shrimp Items</div>
+                                <div class="menu-item-desc">Fresh seafood options available</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category-header" style="margin-top:32px"><h3>Nachos & Potatoes</h3></div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Smothered Nachos</div>
+                                <div class="menu-item-desc">Loaded nachos with your choice of protein and all the toppings</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Loaded Potatoes</div>
+                                <div class="menu-item-desc">Seasoned potatoes with your choice of toppings</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category-header" style="margin-top:32px"><h3>Wings</h3></div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name">Dr. Pepper Wings</div>
+                                <div class="menu-item-desc">Ponchito's famous wings — sweet, sticky, and unforgettable</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-cta-box fade-in">
+                <p>Full menu with all prices available when you visit or order delivery</p>
+                <a href="tel:3152180294" class="btn btn-red">Call to Order</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section reviews">
+        <div class="container">
+            <div class="reviews-header fade-in">
+                <div class="section-label">Customer Reviews</div>
+                <h2 class="section-title">What Syracuse Thinks</h2>
+                <p class="section-subtitle">Common themes from 160+ verified reviews across Yelp, Google, and TripAdvisor.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">Customers rave about the massive portion sizes — "the burritos are huge at Ponchitos," whether you get a regular or the super burrito. A favorite for anyone who wants serious food at a great price.</p>
+                    <div class="review-author">
+                        <div class="review-avatar">Y</div>
+                        <div>
+                            <div class="review-name">Review Theme</div>
+                            <div class="review-source">123 Yelp Reviews · New Court Ave</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">Reviewers consistently highlight that everything is fresh and made right in front of you. The steak birria tacos and Dr. Pepper wings are called out as standout items you can't find elsewhere.</p>
+                    <div class="review-author">
+                        <div class="review-avatar">G</div>
+                        <div>
+                            <div class="review-name">Review Theme</div>
+                            <div class="review-source">4.5 Stars on Google</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">Customers describe a welcoming neighborhood feel with great decor, attentive staff, and excellent chefs. A go-to spot for budget-friendly food that doesn't sacrifice quality.</p>
+                    <div class="review-author">
+                        <div class="review-avatar">T</div>
+                        <div>
+                            <div class="review-name">Review Theme</div>
+                            <div class="review-source">TripAdvisor · #108 of 409 Syracuse Restaurants</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations -->
+    <section id="locations" class="section locations">
+        <div class="container">
+            <div class="locations-header fade-in">
+                <div class="section-label">Find Us</div>
+                <h2 class="section-title">Two Syracuse Locations</h2>
+                <p class="section-subtitle">Visit us at either location for dine-in, takeout, or give us a call for pickup.</p>
+            </div>
+            <div class="locations-grid">
+                <!-- New Court Ave -->
+                <div class="location-card fade-in">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2920.0!2d-76.1!3d43.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDAzJzAwLjAiTiA3NsKwMDYnMDAuMCJX!5e0!3m2!1sen!1sus" allowfullscreen loading="lazy" title="New Court Ave location"></iframe>
+                    </div>
+                    <div class="location-info">
+                        <span class="location-badge">Open Late Weekends</span>
+                        <h3 class="location-name">New Court Ave</h3>
+                        <p class="location-address">3800 New Court Ave, Syracuse, NY 13206</p>
+                        <div class="location-hours">
+                            <h4>Hours</h4>
+                            <div class="hours-row"><span>Monday–Wednesday</span><span>7:00 AM – 9:00 PM</span></div>
+                            <div class="hours-row"><span>Thursday</span><span>7:00 AM – 11:00 PM</span></div>
+                            <div class="hours-row"><span>Friday</span><span class="late">7:00 AM – 3:00 AM</span></div>
+                            <div class="hours-row"><span>Saturday</span><span class="late">12:00 PM – 3:00 AM</span></div>
+                            <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+                        </div>
+                        <div class="location-actions">
+                            <a href="tel:3152180294" class="location-btn btn-red">Call (315) 218-0294</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=3800+New+Court+Ave+Syracuse+NY" target="_blank" class="location-btn btn-dark">Get Directions</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- W Fayette -->
+                <div class="location-card fade-in">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2920.0!2d-76.17!3d43.04!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDAyJzI0LjAiTiA3NsKwMTAnMTIuMCJX!5e0!3m2!1sen!1sus" allowfullscreen loading="lazy" title="W Fayette St location"></iframe>
+                    </div>
+                    <div class="location-info">
+                        <span class="location-badge">Breakfast Spot</span>
+                        <h3 class="location-name">W Fayette St</h3>
+                        <p class="location-address">1002 W Fayette St, Syracuse, NY 13204</p>
+                        <div class="location-hours">
+                            <h4>Hours</h4>
+                            <div class="hours-row"><span>Monday–Friday</span><span>7:00 AM – 8:00 PM</span></div>
+                            <div class="hours-row"><span>Saturday</span><span>9:00 AM – 8:00 PM</span></div>
+                            <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+                        </div>
+                        <div class="location-actions">
+                            <a href="tel:3158703625" class="location-btn btn-red">Call (315) 870-3625</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=1002+W+Fayette+St+Syracuse+NY" target="_blank" class="location-btn btn-dark">Get Directions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order CTA -->
+    <section id="order" class="order-cta">
+        <div class="container fade-in">
+            <h2>Hungry? Order Now.</h2>
+            <p>Skip the line — order delivery or pickup from your phone right now.</p>
+            <div class="order-buttons">
+                <a href="https://www.doordash.com/store/ponchito's-taqueria-syracuse-310217/" target="_blank" class="order-btn">DoorDash</a>
+                <a href="https://www.grubhub.com/restaurant/ponchitos-taqueria-3800-new-court-ave-syracuse/290064" target="_blank" class="order-btn">Grubhub</a>
+                <a href="https://www.ubereats.com/store/ponchitos-taqueria/ndzquF40XvqBYDw29LC6AQ" target="_blank" class="order-btn">Uber Eats</a>
+            </div>
+            <a href="tel:3152180294" class="order-phone">(315) 218-0294</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://le-cdn.hibuwebsites.com/51c7798814834f3e96cdc13d8f759a34/dms3rep/multi/opt/1638743-1920w.png" alt="Ponchito's Taqueria" class="logo-img-footer">
+                    <p>Syracuse's favorite taqueria. Fresh, never frozen Latin American cuisine at two convenient locations. Made right in front of you since day one.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <a href="#menu">Breakfast</a>
+                    <a href="#menu">Tacos</a>
+                    <a href="#menu">Burritos</a>
+                    <a href="#menu">Quesadillas</a>
+                    <a href="#menu">Wings</a>
+                    <a href="#menu">Full Menu</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Locations</h4>
+                    <a href="#locations">New Court Ave</a>
+                    <a href="#locations">W Fayette St</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=3800+New+Court+Ave+Syracuse+NY" target="_blank">Get Directions</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="tel:3152180294">(315) 218-0294</a>
+                    <!-- Facebook URL not verified - add when confirmed -->
+                    <a href="https://www.yelp.com/biz/ponchitos-taqueria-syracuse" target="_blank">Yelp</a>
+                    <a href="#order">Order Delivery</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Ponchito's Taqueria. All rights reserved.</span>
+                <span>Syracuse, NY · (315) 218-0294</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile CTA Bar -->
+    <div class="mobile-cta-bar">
+        <div class="mobile-cta-bar-inner">
+            <a href="tel:3152180294">Call Now</a>
+            <a href="#order">Order Now</a>
+            <a href="#locations">Find Us</a>
+        </div>
+    </div>
+
+    <script>
+        // Mobile nav
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('mobileNav').classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Menu tabs
+        function showPanel(id) {
+            document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('panel-' + id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Highlight today's hours
+        const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const today = days[new Date().getDay()];
+        document.querySelectorAll('.hours-row').forEach(row => {
+            const dayText = row.querySelector('span').textContent;
+            if (dayText === today || (dayText.includes('–') && dayText.split('–').some(d => d.trim() === today))) {
+                row.classList.add('today');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
